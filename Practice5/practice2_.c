@@ -1,20 +1,13 @@
 #include<stdlib.h>
 #include<stdio.h>
-#ifdef _WIN32
-#include <windows.h>
-static void setup_console(void)
-{
-    SetConsoleOutputCP(CP_UTF8);
-}
-#elif defined(__linux__)
+#ifndef __linux__
+#error Linux required
+#endif
 #include <locale.h>
 static void setup_console(void)
 {
     setlocale(LC_CTYPE, "");
 }
-#else
-#error Unsupported operating system
-#endif
 
 #ifndef TASK
 #define TASK 3
